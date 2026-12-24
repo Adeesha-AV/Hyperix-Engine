@@ -27,8 +27,6 @@ not-for-profit.
 
 HYPERIX was created by [Adeesha-AV](https://github.com/Adeesha-AV) as a next-generation game engine, built to go beyond limits and play louder.
 
-![Screenshot of a 3D scene in the HYPERIX Engine editor](https://github.com/Adeesha-AV/HYPERIX-Engine)
-
 ## Getting the engine
 
 ### Binary downloads
