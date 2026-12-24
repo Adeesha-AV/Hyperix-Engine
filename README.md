@@ -9,7 +9,7 @@
 ## 2D and 3D cross-platform game engine
 
 **[HYPERIX Engine](https://github.com/Adeesha-AV/HYPERIX-Engine)** is a feature-packed, cross-platform
-game engine to create 2D and 3D games from a unified interface.** It provides a
+game engine to create 2D and 3D games from a unified interface. It provides a
 comprehensive set of [common tools](https://github.com/Adeesha-AV/HYPERIX-Engine), so that
 users can focus on making games without having to reinvent the wheel. Games can
 be exported with one click to a number of platforms, including the major desktop
