@@ -1853,15 +1853,22 @@ ProjectManager::ProjectManager() {
 			banner_content->add_theme_constant_override("separation", 3 * EDSCALE);
 			workspace_banner->add_child(banner_content);
 
+			Label *workspace_eyebrow = memnew(Label);
+			workspace_eyebrow->set_text(TTRC("CREATOR WORKSPACE"));
+			workspace_eyebrow->add_theme_font_size_override(SceneStringName(font_size), 10 * EDSCALE);
+			workspace_eyebrow->add_theme_color_override(SceneStringName(font_color), Color(0.35, 0.70, 0.88));
+			banner_content->add_child(workspace_eyebrow);
+
 			Label *workspace_title = memnew(Label);
 			workspace_title->set_text(TTRC("WELCOME TO HYPERIX"));
-			workspace_title->add_theme_font_size_override(SceneStringName(font_size), 19 * EDSCALE);
-			workspace_title->add_theme_color_override(SceneStringName(font_color), Color(0.45, 0.83, 1.0));
+			workspace_title->add_theme_font_size_override(SceneStringName(font_size), 22 * EDSCALE);
+			workspace_title->add_theme_color_override(SceneStringName(font_color), Color(0.52, 0.87, 1.0));
 			banner_content->add_child(workspace_title);
 
 			Label *workspace_subtitle = memnew(Label);
 			workspace_subtitle->set_text(TTRC("Your creative workspace for building games and interactive worlds."));
-			workspace_subtitle->add_theme_color_override(SceneStringName(font_color), Color(0.72, 0.82, 0.91));
+			workspace_subtitle->add_theme_font_size_override(SceneStringName(font_size), 13 * EDSCALE);
+			workspace_subtitle->add_theme_color_override(SceneStringName(font_color), Color(0.76, 0.85, 0.93));
 			workspace_subtitle->set_autowrap_mode(TextServer::AUTOWRAP_WORD_SMART);
 			banner_content->add_child(workspace_subtitle);
 		}
