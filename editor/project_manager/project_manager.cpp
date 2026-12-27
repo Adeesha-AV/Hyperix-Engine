@@ -256,6 +256,13 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 
 	// Update styles.
 	{
+		// HYPERIX dashboard hierarchy: clearer navigation, metadata and status rhythm.
+		main_view_toggles->add_theme_constant_override("separation", 10 * EDSCALE);
+		sort_label->add_theme_color_override("font_color", Color(0.48, 0.68, 0.82));
+		loading_label->add_theme_color_override("font_color", Color(0.30, 0.82, 1.0));
+		loading_label->add_theme_font_size_override("font_size", 14 * EDSCALE);
+		project_list_sidebar->add_theme_constant_override("separation", 10 * EDSCALE);
+		project_list_panel->add_theme_constant_override("separation", 8 * EDSCALE);
 		const int top_bar_separation = get_theme_constant("top_bar_separation", EditorStringName(Editor));
 		root_container->add_theme_constant_override("margin_left", top_bar_separation);
 		root_container->add_theme_constant_override("margin_top", top_bar_separation);
