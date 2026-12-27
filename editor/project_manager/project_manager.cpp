@@ -1882,9 +1882,17 @@ ProjectManager::ProjectManager() {
 
 			// The side bar with the edit, run, rename, etc. buttons.
 			project_list_sidebar = memnew(VBoxContainer);
-			project_list_sidebar->set_custom_minimum_size(Size2(120, 120) * EDSCALE);
+			project_list_sidebar->set_custom_minimum_size(Size2(132, 120) * EDSCALE);
+			project_list_sidebar->add_theme_constant_override("separation", 8 * EDSCALE);
 			project_list_hbox->add_child(project_list_sidebar);
 
+			// HYPERIX sidebar heading keeps project actions visually grouped.
+			Label *sidebar_heading = memnew(Label);
+			sidebar_heading->set_text(TTRC("PROJECT ACTIONS"));
+			sidebar_heading->add_theme_color_override(SceneStringName(font_color), Color(0.42, 0.68, 0.82));
+			sidebar_heading->add_theme_font_size_override(SceneStringName(font_size), 11 * EDSCALE);
+			sidebar_heading->add_theme_constant_override("outline_size", 0);
+			project_list_sidebar->add_child(sidebar_heading);
 			project_list_sidebar->add_child(memnew(HSeparator));
 
 			ScrollContainer *sidebar_scroll_containter = memnew(ScrollContainer);
