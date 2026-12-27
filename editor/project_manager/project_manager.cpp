@@ -1752,6 +1752,40 @@ ProjectManager::ProjectManager() {
 		local_projects_vb->set_name("LocalProjectsTab");
 		_add_main_view(MAIN_VIEW_PROJECTS, TTRC("Projects"), Ref<Texture2D>(), local_projects_vb);
 
+		// HYPERIX workspace banner: give the Project Manager a clear landing area.
+		{
+			PanelContainer *workspace_banner = memnew(PanelContainer);
+			local_projects_vb->add_child(workspace_banner);
+
+			Ref<StyleBoxFlat> banner_style;
+			banner_style.instantiate();
+			banner_style->set_bg_color(Color(0.035, 0.085, 0.145));
+			banner_style->set_border_width_all(1 * EDSCALE);
+			banner_style->set_border_color(Color(0.08, 0.38, 0.56));
+			banner_style->set_corner_radius_all(10 * EDSCALE);
+			banner_style->set_content_margin(SIDE_LEFT, 18 * EDSCALE);
+			banner_style->set_content_margin(SIDE_TOP, 13 * EDSCALE);
+			banner_style->set_content_margin(SIDE_RIGHT, 18 * EDSCALE);
+			banner_style->set_content_margin(SIDE_BOTTOM, 13 * EDSCALE);
+			workspace_banner->add_theme_style_override(SceneStringName(panel), banner_style);
+
+			VBoxContainer *banner_content = memnew(VBoxContainer);
+			banner_content->add_theme_constant_override("separation", 3 * EDSCALE);
+			workspace_banner->add_child(banner_content);
+
+			Label *workspace_title = memnew(Label);
+			workspace_title->set_text(TTRC("WELCOME TO HYPERIX"));
+			workspace_title->add_theme_font_size_override(SceneStringName(font_size), 19 * EDSCALE);
+			workspace_title->add_theme_color_override(SceneStringName(font_color), Color(0.45, 0.83, 1.0));
+			banner_content->add_child(workspace_title);
+
+			Label *workspace_subtitle = memnew(Label);
+			workspace_subtitle->set_text(TTRC("Your creative workspace for building games and interactive worlds."));
+			workspace_subtitle->add_theme_color_override(SceneStringName(font_color), Color(0.72, 0.82, 0.91));
+			workspace_subtitle->set_autowrap_mode(TextServer::AUTOWRAP_WORD_SMART);
+			banner_content->add_child(workspace_subtitle);
+		}
+
 		// Project list's top bar.
 		{
 			HBoxContainer *hb = memnew(HBoxContainer);
