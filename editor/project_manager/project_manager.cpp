@@ -69,6 +69,7 @@
 #include "scene/gui/separator.h"
 #include "scene/main/scene_tree.h"
 #include "scene/main/window.h"
+#include "scene/resources/style_box_flat.h"
 #include "scene/theme/theme_db.h"
 #include "servers/display/display_server.h"
 #include "servers/navigation_3d/navigation_server_3d.h"
@@ -263,6 +264,30 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 		main_vbox->add_theme_constant_override("separation", top_bar_separation);
 
 		background_panel->add_theme_style_override(SceneStringName(panel), get_theme_stylebox("Background", EditorStringName(EditorStyles)));
+
+		// HYPERIX visual identity: layered midnight surfaces with a restrained cyan edge.
+		{
+			Ref<StyleBoxFlat> hyperix_background;
+			hyperix_background.instantiate();
+			hyperix_background->set_bg_color(Color(0.025, 0.045, 0.085));
+			background_panel->add_theme_style_override(SceneStringName(panel), hyperix_background);
+
+			Ref<StyleBoxFlat> hyperix_main_surface;
+			hyperix_main_surface.instantiate();
+			hyperix_main_surface->set_bg_color(Color(0.045, 0.070, 0.120));
+			hyperix_main_surface->set_border_width_all(1 * EDSCALE);
+			hyperix_main_surface->set_border_color(Color(0.10, 0.22, 0.34));
+			hyperix_main_surface->set_corner_radius_all(10 * EDSCALE);
+			main_view_container->add_theme_style_override(SceneStringName(panel), hyperix_main_surface);
+
+			Ref<StyleBoxFlat> hyperix_project_surface;
+			hyperix_project_surface.instantiate();
+			hyperix_project_surface->set_bg_color(Color(0.035, 0.058, 0.100));
+			hyperix_project_surface->set_border_width_all(1 * EDSCALE);
+			hyperix_project_surface->set_border_color(Color(0.08, 0.18, 0.29));
+			hyperix_project_surface->set_corner_radius_all(8 * EDSCALE);
+			project_list_panel->add_theme_style_override(SceneStringName(panel), hyperix_project_surface);
+		}
 		main_view_container->add_theme_style_override(SceneStringName(panel), get_theme_stylebox("panel_container", "ProjectManager"));
 
 		title_bar_logo->set_button_icon(get_editor_theme_icon("TitleBarLogo"));
