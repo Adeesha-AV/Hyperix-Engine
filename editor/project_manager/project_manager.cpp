@@ -342,6 +342,28 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 			apply_hyperix_button_style(open_options_btn);
 			apply_hyperix_button_style(donate_btn);
 			apply_hyperix_button_style(quick_settings_button);
+			// Refined search and sorting controls for the HYPERIX project library.
+			auto make_hyperix_field = [](Color p_background, Color p_border) {
+				Ref<StyleBoxFlat> style;
+				style.instantiate();
+				style->set_bg_color(p_background);
+				style->set_border_width_all(1 * EDSCALE);
+				style->set_border_color(p_border);
+				style->set_corner_radius_all(7 * EDSCALE);
+				style->set_content_margin(SIDE_LEFT, 9 * EDSCALE);
+				style->set_content_margin(SIDE_TOP, 6 * EDSCALE);
+				style->set_content_margin(SIDE_RIGHT, 9 * EDSCALE);
+				style->set_content_margin(SIDE_BOTTOM, 6 * EDSCALE);
+				return style;
+			};
+			search_box->add_theme_style_override("normal", make_hyperix_field(Color(0.025, 0.055, 0.095), Color(0.10, 0.24, 0.35)));
+			search_box->add_theme_style_override("focus", make_hyperix_field(Color(0.03, 0.07, 0.12), Color(0.08, 0.68, 0.95)));
+			search_box->add_theme_color_override("font_color", Color(0.90, 0.96, 1.0));
+			search_box->add_theme_color_override("font_placeholder_color", Color(0.48, 0.61, 0.72));
+			filter_option->add_theme_style_override("normal", make_hyperix_field(Color(0.045, 0.09, 0.15), Color(0.10, 0.27, 0.40)));
+			filter_option->add_theme_style_override("hover", make_hyperix_field(Color(0.06, 0.13, 0.20), Color(0.08, 0.55, 0.78)));
+			filter_option->add_theme_color_override("font_color", Color(0.88, 0.95, 1.0));
+
 			project_list_sidebar->add_theme_constant_override("separation", 8 * EDSCALE);
 			main_vbox->add_theme_constant_override("separation", 12 * EDSCALE);
 		}
