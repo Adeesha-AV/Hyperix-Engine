@@ -465,6 +465,39 @@ Button *ProjectManager::_add_main_view(MainViewTab p_id, const String &p_name, c
 	toggle_button->set_flat(true);
 	toggle_button->set_theme_type_variation("MainScreenButton");
 	toggle_button->set_toggle_mode(true);
+	// HYPERIX navigation tabs use a compact pill treatment with a clear active state.
+	{
+		Ref<StyleBoxFlat> normal;
+		normal.instantiate();
+		normal->set_bg_color(Color(0.035, 0.065, 0.105));
+		normal->set_corner_radius_all(7 * EDSCALE);
+		normal->set_content_margin(SIDE_LEFT, 12 * EDSCALE);
+		normal->set_content_margin(SIDE_RIGHT, 12 * EDSCALE);
+		Ref<StyleBoxFlat> hover;
+		hover.instantiate();
+		hover->set_bg_color(Color(0.055, 0.12, 0.18));
+		hover->set_border_width_all(1 * EDSCALE);
+		hover->set_border_color(Color(0.08, 0.42, 0.60));
+		hover->set_corner_radius_all(7 * EDSCALE);
+		hover->set_content_margin(SIDE_LEFT, 11 * EDSCALE);
+		hover->set_content_margin(SIDE_RIGHT, 11 * EDSCALE);
+		Ref<StyleBoxFlat> pressed;
+		pressed.instantiate();
+		pressed->set_bg_color(Color(0.045, 0.22, 0.32));
+		pressed->set_border_width_all(1 * EDSCALE);
+		pressed->set_border_color(Color(0.08, 0.68, 0.95));
+		pressed->set_corner_radius_all(7 * EDSCALE);
+		pressed->set_content_margin(SIDE_LEFT, 11 * EDSCALE);
+		pressed->set_content_margin(SIDE_RIGHT, 11 * EDSCALE);
+		toggle_button->add_theme_style_override("normal", normal);
+		toggle_button->add_theme_style_override("hover", hover);
+		toggle_button->add_theme_style_override("pressed", pressed);
+		toggle_button->add_theme_style_override("hover_pressed", pressed);
+		toggle_button->add_theme_color_override("font_color", Color(0.68, 0.80, 0.89));
+		toggle_button->add_theme_color_override("font_hover_color", Color(0.92, 0.98, 1.0));
+		toggle_button->add_theme_color_override("font_pressed_color", Color(0.36, 0.84, 1.0));
+		toggle_button->add_theme_color_override("icon_pressed_color", Color(0.36, 0.84, 1.0));
+	}
 	toggle_button->set_button_group(main_view_toggles_group);
 	toggle_button->set_text(p_name);
 	toggle_button->connect(SceneStringName(pressed), callable_mp(this, &ProjectManager::_select_main_view).bind((int)p_id));
