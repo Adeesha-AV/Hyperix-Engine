@@ -50,6 +50,7 @@
 #include "scene/gui/option_button.h"
 #include "scene/gui/separator.h"
 #include "scene/gui/texture_rect.h"
+#include "scene/resources/style_box_flat.h"
 #include "servers/display/display_server.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -1001,6 +1002,46 @@ void ProjectDialog::_notification(int p_what) {
 			create_dir->set_button_icon(get_editor_theme_icon(SNAME("FolderCreate")));
 			project_browse->set_button_icon(get_editor_theme_icon(SNAME("FolderBrowse")));
 			install_browse->set_button_icon(get_editor_theme_icon(SNAME("FolderBrowse")));
+
+			// HYPERIX dialog styling: clear input fields and restrained cyan actions.
+			Ref<StyleBoxFlat> dialog_panel;
+			dialog_panel.instantiate();
+			dialog_panel->set_bg_color(Color(0.035, 0.055, 0.095));
+			dialog_panel->set_border_width_all(1 * EDSCALE);
+			dialog_panel->set_border_color(Color(0.10, 0.28, 0.40));
+			dialog_panel->set_corner_radius_all(10 * EDSCALE);
+			dialog_panel->set_content_margin_all(14 * EDSCALE);
+			add_theme_style_override(SceneStringName(panel), dialog_panel);
+
+			auto apply_hyperix_input = [](LineEdit *p_input) {
+				Ref<StyleBoxFlat> normal;
+				normal.instantiate();
+				normal->set_bg_color(Color(0.018, 0.032, 0.058));
+				normal->set_border_width_all(1 * EDSCALE);
+				normal->set_border_color(Color(0.12, 0.24, 0.34));
+				normal->set_corner_radius_all(5 * EDSCALE);
+				normal->set_content_margin(SIDE_LEFT, 9 * EDSCALE);
+				normal->set_content_margin(SIDE_RIGHT, 9 * EDSCALE);
+				normal->set_content_margin(SIDE_TOP, 7 * EDSCALE);
+				normal->set_content_margin(SIDE_BOTTOM, 7 * EDSCALE);
+				Ref<StyleBoxFlat> focus;
+				focus.instantiate();
+				focus->set_bg_color(Color(0.022, 0.042, 0.072));
+				focus->set_border_width_all(1 * EDSCALE);
+				focus->set_border_color(Color(0.08, 0.68, 0.95));
+				focus->set_corner_radius_all(5 * EDSCALE);
+				focus->set_content_margin(SIDE_LEFT, 9 * EDSCALE);
+				focus->set_content_margin(SIDE_RIGHT, 9 * EDSCALE);
+				focus->set_content_margin(SIDE_TOP, 7 * EDSCALE);
+				focus->set_content_margin(SIDE_BOTTOM, 7 * EDSCALE);
+				p_input->add_theme_style_override("normal", normal);
+				p_input->add_theme_style_override("focus", focus);
+				p_input->add_theme_color_override("font_color", Color(0.90, 0.96, 1.0));
+				p_input->add_theme_color_override("font_placeholder_color", Color(0.48, 0.60, 0.70));
+			};
+			apply_hyperix_input(project_name);
+			apply_hyperix_input(project_path);
+			apply_hyperix_input(install_path);
 		} break;
 		case NOTIFICATION_READY: {
 			fdialog_project = memnew(EditorFileDialog);
