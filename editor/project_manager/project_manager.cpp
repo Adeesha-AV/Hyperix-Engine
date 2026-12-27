@@ -339,6 +339,11 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 			apply_hyperix_button_style(empty_list_create_project, true);
 			apply_hyperix_button_style(empty_list_import_project, true);
 			apply_hyperix_button_style(empty_list_open_assetlib);
+			apply_hyperix_button_style(open_options_btn);
+			apply_hyperix_button_style(donate_btn);
+			apply_hyperix_button_style(quick_settings_button);
+			project_list_sidebar->add_theme_constant_override("separation", 8 * EDSCALE);
+			main_vbox->add_theme_constant_override("separation", 12 * EDSCALE);
 		}
 		title_bar_logo->set_button_icon(get_editor_theme_icon("TitleBarLogo"));
 
@@ -348,7 +353,14 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 		// Project list.
 		{
 			loading_label->add_theme_font_override(SceneStringName(font), get_theme_font("bold", EditorStringName(EditorFonts)));
-			project_list_panel->add_theme_style_override(SceneStringName(panel), get_theme_stylebox("project_list", "ProjectManager"));
+			// Keep the HYPERIX card surface after the base Project Manager theme is applied.
+			Ref<StyleBoxFlat> hyperix_list_panel;
+			hyperix_list_panel.instantiate();
+			hyperix_list_panel->set_bg_color(Color(0.035, 0.058, 0.100));
+			hyperix_list_panel->set_border_width_all(1 * EDSCALE);
+			hyperix_list_panel->set_border_color(Color(0.08, 0.18, 0.29));
+			hyperix_list_panel->set_corner_radius_all(8 * EDSCALE);
+			project_list_panel->add_theme_style_override(SceneStringName(panel), hyperix_list_panel);
 
 			empty_list_create_project->set_button_icon(get_editor_theme_icon("Add"));
 			empty_list_import_project->set_button_icon(get_editor_theme_icon("Load"));
