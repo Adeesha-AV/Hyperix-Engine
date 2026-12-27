@@ -72,7 +72,10 @@ void ProjectListItemControl::_notification(int p_what) {
 			project_title->add_theme_color_override(SceneStringName(font_color), get_theme_color(SceneStringName(font_color), SNAME("ProjectList")));
 			project_title->end_bulk_theme_override();
 
-			project_path->add_theme_color_override(SceneStringName(font_color), get_theme_color(SceneStringName(font_color), SNAME("ProjectList")));
+			project_path->add_theme_color_override(SceneStringName(font_color), Color(0.52, 0.68, 0.82));
+			project_version->add_theme_color_override(SceneStringName(font_color), Color(0.35, 0.78, 0.98));
+			last_edited_info->add_theme_color_override(SceneStringName(font_color), Color(0.48, 0.61, 0.73));
+			project_title->add_theme_color_override(SceneStringName(font_color), Color(0.92, 0.97, 1.0));
 
 			switch (version_match_type) {
 				case VersionMatchType::PROJECT_USES_OLDER_MAJOR:
@@ -530,6 +533,7 @@ ProjectListItemControl::ProjectListItemControl() {
 	// Top half, title, tags and unsupported features labels.
 	{
 		HBoxContainer *title_hb = memnew(HBoxContainer);
+		title_hb->add_theme_constant_override("separation", 8 * EDSCALE);
 		main_vbox->add_child(title_hb);
 
 		project_title = memnew(Label);
@@ -548,6 +552,7 @@ ProjectListItemControl::ProjectListItemControl() {
 	{
 		HBoxContainer *path_hb = memnew(HBoxContainer);
 		path_hb->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+		path_hb->add_theme_constant_override("separation", 6 * EDSCALE);
 		main_vbox->add_child(path_hb);
 
 		explore_button = memnew(Button);
