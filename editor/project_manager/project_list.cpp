@@ -53,6 +53,7 @@
 #include "scene/gui/texture_button.h"
 #include "scene/gui/texture_rect.h"
 #include "scene/resources/image_texture.h"
+#include "scene/resources/style_box_flat.h"
 #include "servers/display/accessibility_server.h"
 #include "servers/display/display_server.h"
 
@@ -159,19 +160,25 @@ void ProjectListItemControl::_notification(int p_what) {
 		} break;
 
 		case NOTIFICATION_DRAW: {
-			if (is_selected && is_hovering) {
-				draw_style_box(get_theme_stylebox(SNAME("hover_pressed"), SNAME("ProjectList")), Rect2(Point2(), get_size()));
-			} else if (is_selected) {
-				draw_style_box(get_theme_stylebox(SNAME("selected"), SNAME("ProjectList")), Rect2(Point2(), get_size()));
-			} else if (is_hovering) {
-				draw_style_box(get_theme_stylebox(SNAME("hovered"), SNAME("ProjectList")), Rect2(Point2(), get_size()));
+			// HYPERIX project cards: rounded midnight panels with a subtle cyan selection edge.
+			Ref<StyleBoxFlat> card_style;
+			card_style.instantiate();
+			card_style->set_corner_radius_all(9 * EDSCALE);
+			card_style->set_content_margin_all(5 * EDSCALE);
+			if (is_selected || is_hovering) {
+				card_style->set_bg_color(is_selected ? Color(0.055, 0.13, 0.22) : Color(0.045, 0.085, 0.15));
+				card_style->set_border_width_all(1 * EDSCALE);
+				card_style->set_border_color(is_selected ? Color(0.08, 0.68, 0.95) : Color(0.10, 0.32, 0.48));
+			} else {
+				card_style->set_bg_color(Color(0.035, 0.058, 0.10));
+				card_style->set_border_width_all(1 * EDSCALE);
+				card_style->set_border_color(Color(0.075, 0.14, 0.22));
 			}
+			draw_style_box(card_style, Rect2(Point2(0, 1 * EDSCALE), get_size() - Size2(0, 2 * EDSCALE)));
 			// Due to how this control works, we can't rely on the built-in way of checking for focus visibility.
 			if (has_focus() && !is_focus_hidden) {
 				draw_style_box(get_theme_stylebox(SNAME("focus"), SNAME("ProjectList")), Rect2(Point2(), get_size()));
 			}
-
-			draw_line(Point2(0, get_size().y + 1), Point2(get_size().x, get_size().y + 1), get_theme_color(SNAME("guide_color"), SNAME("ProjectList")));
 		} break;
 
 		case NOTIFICATION_READY: {
