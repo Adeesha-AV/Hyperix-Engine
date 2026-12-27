@@ -266,6 +266,7 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 		background_panel->add_theme_style_override(SceneStringName(panel), get_theme_stylebox("Background", EditorStringName(EditorStyles)));
 
 		// HYPERIX visual identity: layered midnight surfaces with a restrained cyan edge.
+		main_view_container->add_theme_style_override(SceneStringName(panel), get_theme_stylebox("panel_container", "ProjectManager"));
 		{
 			Ref<StyleBoxFlat> hyperix_background;
 			hyperix_background.instantiate();
@@ -287,9 +288,58 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 			hyperix_project_surface->set_border_color(Color(0.08, 0.18, 0.29));
 			hyperix_project_surface->set_corner_radius_all(8 * EDSCALE);
 			project_list_panel->add_theme_style_override(SceneStringName(panel), hyperix_project_surface);
-		}
-		main_view_container->add_theme_style_override(SceneStringName(panel), get_theme_stylebox("panel_container", "ProjectManager"));
 
+			// Consistent rounded HYPERIX buttons for the main Project Manager actions.
+			auto apply_hyperix_button_style = [](Button *p_button, bool p_primary = false) {
+				if (!p_button) {
+					return;
+				}
+				const Color accent = Color(0.08, 0.68, 0.95);
+				const Color base = p_primary ? Color(0.035, 0.34, 0.55) : Color(0.075, 0.13, 0.21);
+				Ref<StyleBoxFlat> normal;
+				normal.instantiate();
+				normal->set_bg_color(base);
+				normal->set_border_width_all(1 * EDSCALE);
+				normal->set_border_color(p_primary ? accent : Color(0.12, 0.27, 0.39));
+				normal->set_corner_radius_all(7 * EDSCALE);
+				normal->set_content_margin_all(8 * EDSCALE);
+				Ref<StyleBoxFlat> hover;
+				hover.instantiate();
+				hover->set_bg_color(p_primary ? Color(0.05, 0.43, 0.67) : Color(0.10, 0.20, 0.30));
+				hover->set_border_width_all(1 * EDSCALE);
+				hover->set_border_color(Color(0.12, 0.78, 1.0));
+				hover->set_corner_radius_all(7 * EDSCALE);
+				hover->set_content_margin_all(8 * EDSCALE);
+				Ref<StyleBoxFlat> pressed;
+				pressed.instantiate();
+				pressed->set_bg_color(Color(0.025, 0.24, 0.39));
+				pressed->set_border_width_all(1 * EDSCALE);
+				pressed->set_border_color(accent);
+				pressed->set_corner_radius_all(7 * EDSCALE);
+				pressed->set_content_margin_all(8 * EDSCALE);
+				p_button->add_theme_style_override("normal", normal);
+				p_button->add_theme_style_override("hover", hover);
+				p_button->add_theme_style_override("pressed", pressed);
+				p_button->add_theme_color_override("font_color", Color(0.88, 0.95, 1.0));
+				p_button->add_theme_color_override("font_hover_color", Color(1.0, 1.0, 1.0));
+				p_button->add_theme_color_override("font_pressed_color", Color(1.0, 1.0, 1.0));
+				p_button->add_theme_color_override("icon_normal_color", Color(0.55, 0.84, 1.0));
+				p_button->add_theme_color_override("icon_hover_color", Color(1.0, 1.0, 1.0));
+			};
+			apply_hyperix_button_style(create_btn, true);
+			apply_hyperix_button_style(import_btn, true);
+			apply_hyperix_button_style(scan_btn);
+			apply_hyperix_button_style(open_btn, true);
+			apply_hyperix_button_style(run_btn, true);
+			apply_hyperix_button_style(rename_btn);
+			apply_hyperix_button_style(duplicate_btn);
+			apply_hyperix_button_style(manage_tags_btn);
+			apply_hyperix_button_style(erase_btn);
+			apply_hyperix_button_style(erase_missing_btn);
+			apply_hyperix_button_style(empty_list_create_project, true);
+			apply_hyperix_button_style(empty_list_import_project, true);
+			apply_hyperix_button_style(empty_list_open_assetlib);
+		}
 		title_bar_logo->set_button_icon(get_editor_theme_icon("TitleBarLogo"));
 
 		_set_main_view_icon(MAIN_VIEW_PROJECTS, get_editor_theme_icon("ProjectList"));
