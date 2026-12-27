@@ -359,6 +359,7 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 			apply_hyperix_button_style(rename_btn);
 			apply_hyperix_button_style(duplicate_btn);
 			apply_hyperix_button_style(manage_tags_btn);
+			apply_hyperix_button_style(create_tag_btn, true);
 			apply_hyperix_button_style(erase_btn);
 			apply_hyperix_button_style(erase_missing_btn);
 			apply_hyperix_button_style(empty_list_create_project, true);
@@ -383,11 +384,17 @@ void ProjectManager::_update_theme(bool p_skip_creation) {
 			};
 			search_box->add_theme_style_override("normal", make_hyperix_field(Color(0.025, 0.055, 0.095), Color(0.10, 0.24, 0.35)));
 			search_box->add_theme_style_override("focus", make_hyperix_field(Color(0.03, 0.07, 0.12), Color(0.08, 0.68, 0.95)));
+			search_box->add_theme_style_override("read_only", make_hyperix_field(Color(0.035, 0.05, 0.075), Color(0.08, 0.15, 0.22)));
 			search_box->add_theme_color_override("font_color", Color(0.90, 0.96, 1.0));
 			search_box->add_theme_color_override("font_placeholder_color", Color(0.48, 0.61, 0.72));
+			search_box->add_theme_color_override("font_uneditable_color", Color(0.42, 0.52, 0.62));
 			filter_option->add_theme_style_override("normal", make_hyperix_field(Color(0.045, 0.09, 0.15), Color(0.10, 0.27, 0.40)));
 			filter_option->add_theme_style_override("hover", make_hyperix_field(Color(0.06, 0.13, 0.20), Color(0.08, 0.55, 0.78)));
+			filter_option->add_theme_style_override("pressed", make_hyperix_field(Color(0.025, 0.20, 0.32), Color(0.08, 0.68, 0.95)));
+			filter_option->add_theme_style_override("focus", make_hyperix_field(Color(0.045, 0.09, 0.15), Color(0.18, 0.78, 1.0)));
+			filter_option->add_theme_style_override("disabled", make_hyperix_field(Color(0.035, 0.05, 0.075), Color(0.08, 0.15, 0.22)));
 			filter_option->add_theme_color_override("font_color", Color(0.88, 0.95, 1.0));
+			filter_option->add_theme_color_override("font_disabled_color", Color(0.40, 0.49, 0.58));
 
 			project_list_sidebar->add_theme_constant_override("separation", 8 * EDSCALE);
 			main_vbox->add_theme_constant_override("separation", 12 * EDSCALE);
