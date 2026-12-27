@@ -1,5 +1,5 @@
 short_name = "godot"
-name = "Godot Engine"
+name = "HYPERIX Engine"
 major = 4
 minor = 8
 patch = 1
