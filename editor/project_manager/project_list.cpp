@@ -178,6 +178,16 @@ void ProjectListItemControl::_notification(int p_what) {
 				card_style->set_border_color(Color(0.075, 0.14, 0.22));
 			}
 			draw_style_box(card_style, Rect2(Point2(0, 1 * EDSCALE), get_size() - Size2(0, 2 * EDSCALE)));
+			// HYPERIX signature accent: a restrained cyan rail makes the active card easy to scan.
+			if (is_selected) {
+				draw_rect(Rect2(Point2(1 * EDSCALE, 10 * EDSCALE), Size2(3 * EDSCALE, get_size().y - 20 * EDSCALE)), Color(0.08, 0.68, 0.95), true);
+			} else if (is_hovering) {
+				draw_rect(Rect2(Point2(1 * EDSCALE, 14 * EDSCALE), Size2(2 * EDSCALE, get_size().y - 28 * EDSCALE)), Color(0.10, 0.38, 0.55), true);
+			}
+			// A soft top edge adds depth without adding heavy gradients or costly effects.
+			if (is_selected) {
+				draw_rect(Rect2(Point2(12 * EDSCALE, 1 * EDSCALE), Size2(MAX(0.0, get_size().x - 24 * EDSCALE), 1 * EDSCALE)), Color(0.18, 0.58, 0.78, 0.45), true);
+			}
 			// Due to how this control works, we can't rely on the built-in way of checking for focus visibility.
 			if (has_focus() && !is_focus_hidden) {
 				draw_style_box(get_theme_stylebox(SNAME("focus"), SNAME("ProjectList")), Rect2(Point2(), get_size()));
